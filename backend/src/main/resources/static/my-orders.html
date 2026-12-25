@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My orders - QuickCart</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="/css/app.css">
+</head>
+<body class="bg-light">
+<nav class="navbar bg-success navbar-dark"><div class="container">
+<a class="navbar-brand fw-bold" href="/index.html">QuickCart</a>
+<div><a class="btn btn-light btn-sm" href="/shops.html">Shops</a> <span id="account"></span></div>
+</div></nav>
+<main class="container py-4" style="max-width:720px">
+<h1 class="h3 mb-3">My orders</h1>
+<div id="message" class="alert alert-warning d-none" role="alert"></div>
+<div id="list"></div>
+</main>
+<script src="/js/app.js"></script>
+<script src="/js/live.js"></script>
+<script>
+const token = sessionStorage.getItem('token');
+if (!token) location.href = '/login.html';
+const id = new URLSearchParams(location.search).get('id');
+const line = (tag, text) => Object.assign(document.createElement(tag), {textContent: text});
+
+function card(o) {
+  const box = line('div', '');
+  box.className = 'card p-3 mb-3';
+  box.append(line('h2', o.orderNumber), line('p', `${o.shopName} · ${new Date(o.createdAt).toLocaleString()}`),
+      line('p', `Status: ${o.status.replaceAll('_', ' ')} · Total: ₹${o.total}`));
+  box.firstChild.className = 'h5';
+  const stages = ['ORDER_PLACED', 'ORDER_ACCEPTED', 'PREPARING', 'PACKING', 'READY_FOR_PICKUP', 'COMPLETED'];
+  const now = stages.indexOf(o.status);
+  if (now >= 0) {
+    const steps = line('ol', '');
+    steps.className = 'steps';
+    ['Placed', 'Accepted', 'Picking', 'Packing', 'Ready', 'Collected'].forEach((text, i) => {
+      const step = line('li', text);
+      if (i <= now) step.className = 'done';
+      steps.append(step);
+    });
+    box.append(steps);
+  }
+  for (const i of o.items) box.append(line('div', `${i.name} × ${i.quantity} · ₹${i.price} each`));
+  if (id) {
+    const code = line('code', o.pickupToken);
+    code.className = 'd-block text-break';
+    box.append(line('strong', 'Pickup token (keep it private)'), code);
+    if (!['COMPLETED', 'CANCELLED'].includes(o.status)) showQr(box, o.id);
+  } else {
+    const link = line('a', 'View details and token');
+    link.href = '/my-orders.html?id=' + o.id;
+    box.append(link);
+  }
+  return box;
+}
+
+async function showQr(box, orderId) {
+  const res = await fetch(`/api/orders/${orderId}/qr`, {headers: {Authorization: 'Bearer ' + token}});
+  if (!res.ok) return say('Could not load the QR code.');
+  const img = Object.assign(document.createElement('img'), {alt: 'Pickup QR code', width: 280, height: 280});
+  img.src = URL.createObjectURL(await res.blob());
+  img.className = 'd-block mx-auto mt-3 mw-100';
+  box.append(img);
+}
+
+async function load() {
+  const data = await api(id ? '/api/orders/' + encodeURIComponent(id) : '/api/orders/customer', null, token);
+  const orders = [].concat(data);
+  document.getElementById('list').replaceChildren(...orders.map(card));
+  if (!orders.length) say('You have no orders yet.');
+}
+if (token) live(token, () => {
+  load().catch(e => say(e.message));
+  notices(token).catch(e => say(e.message));
+});
+</script>
+</body>
+</html>

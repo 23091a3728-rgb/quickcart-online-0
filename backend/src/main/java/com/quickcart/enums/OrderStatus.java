@@ -1,0 +1,5 @@
+package com.quickcart.enums;
+
+public enum OrderStatus {
+    ORDER_PLACED, ORDER_ACCEPTED, PREPARING, PACKING, READY_FOR_PICKUP, PICKED_UP, COMPLETED, CANCELLED
+}

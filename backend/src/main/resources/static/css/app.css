@@ -1,0 +1,37 @@
+:root{--brand:#137a43;--soft:#eaf6ee}
+body{background:#f7f8f7!important;color:#1d2420;font-size:1.05rem}
+.navbar{background:var(--brand)!important;position:sticky;top:0;z-index:5}
+main{padding-bottom:4rem!important}
+h1{font-weight:700}
+.btn{border-radius:999px;font-weight:600;padding:.55rem 1.2rem}
+.btn-sm{padding:.3rem .8rem}
+.btn-success{--bs-btn-bg:var(--brand);--bs-btn-border-color:var(--brand)}
+.form-control,.form-select{border-radius:12px;padding:.7rem .9rem}
+.card,.list-group{border-radius:16px}
+.card{border:1px solid #e3e8e4;box-shadow:0 2px 10px rgba(0,0,0,.04)}
+.list-group-item{padding:1rem}
+.hero{background:var(--soft);border-radius:20px;padding:1.5rem;margin-bottom:1rem}
+.steps{display:flex;gap:4px;margin:.5rem 0 1rem;padding:0;list-style:none;font-size:.75rem;text-align:center}
+.steps li{flex:1;border-top:6px solid #dde3df;padding-top:4px;color:#6b756f}
+.steps li.done{border-color:var(--brand);color:var(--brand);font-weight:700}
+
+/* Festive theme */
+body{min-height:100vh;background:linear-gradient(120deg,#ffd6e8,#e4d4ff,#cdeaff,#d4ffe4,#fff3c4,#ffd6e8)!important;background-size:400% 400%;animation:flow 18s ease infinite}
+body::before,body::after{content:"";position:fixed;width:45vmax;height:45vmax;border-radius:50%;filter:blur(70px);opacity:.45;z-index:-1;pointer-events:none;animation:drift 12s ease-in-out infinite alternate}
+body::before{background:#ff4fa3;top:-15vmax;left:-10vmax}
+body::after{background:#3ab7ff;bottom:-15vmax;right:-10vmax;animation-delay:-6s}
+.navbar{background:linear-gradient(90deg,#7b2ff7,#f107a3,#ff8a00,#7b2ff7)!important;background-size:300% 100%;animation:flow 8s linear infinite;box-shadow:0 4px 24px rgba(241,7,163,.45)}
+h1{background:linear-gradient(90deg,#7b2ff7,#f107a3,#ff8a00);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero,.card{background:rgba(255,255,255,.85);border:2px solid #fff;box-shadow:0 8px 30px rgba(123,47,247,.18)}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-6px);box-shadow:0 0 30px rgba(241,7,163,.45)}
+.btn-success{background:linear-gradient(90deg,#7b2ff7,#f107a3)!important;border:0!important;color:#fff!important;box-shadow:0 4px 16px rgba(241,7,163,.4)}
+.btn-outline-success{color:#7b2ff7!important;border:2px solid #7b2ff7!important;background:#fff!important}
+.btn{transition:transform .15s}
+.btn:hover{transform:scale(1.05)}
+.steps li.done{border-color:#f107a3;color:#c00580}
+.heart{position:fixed;pointer-events:none;z-index:99;animation:pop 1s ease-out forwards}
+@keyframes flow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+@keyframes drift{to{transform:translate(12vw,10vh) scale(1.2)}}
+@keyframes pop{to{transform:translate(var(--x),var(--y)) scale(1.8);opacity:0}}
+@media (prefers-reduced-motion:reduce){body,body::before,body::after,.navbar{animation:none}.heart{display:none}}
